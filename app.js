@@ -1,15 +1,15 @@
-// داده‌های نهایی و دقیق محصولات جدید (بر مبنای واحد تومان)
+// داده‌های نهایی ۱۰ کالای جشنواره یلدا (بر مبنای واحد تومان)
 const productsData = {
-    1: { title: "کافی میکس ریچ ۲۰×۱۸ گرم کلاسنو", oldPrice: 948000, festPrice: 521300, profit: 426700 },
-    2: { title: "روغن ترکیبی ذرت ۱/۵ لیتری سلانترو", oldPrice: 2095000, festPrice: 1257000, profit: 838000 },
-    3: { title: "شامپو ۷۵۰ میل آنورف", oldPrice: 429900, festPrice: 257940, profit: 171960 },
-    4: { title: "روغن مایع سرخ‌کردنی کنجد، کانولا، ذرت ۱/۸ لیتری داتیس", oldPrice: 2555200, festPrice: 1788640, profit: 766560 },
-    5: { title: "مایع لباسشویی ژل ۲۷۰۰ گرم پرسیل", oldPrice: 1053728, festPrice: 842982, profit: 210746 },
-    6: { title: "کاپوچینو ۲۰×۲۵ گرم ترابیکا", oldPrice: 1250000, festPrice: 875000, profit: 375000 },
-    7: { title: "چای ایرانی ۴۵۰ گرمی مهماندوست", oldPrice: 575000, festPrice: 402500, profit: 172500 },
-    8: { title: "روغن زیتون بکر ۵۰۰ سی‌سی بروج", oldPrice: 1270000, festPrice: 952500, profit: 317500 },
-    9: { title: "دال عدس ۹۰۰ گرم سبلان", oldPrice: 399900, festPrice: 319920, profit: 79980 },
-    10: { title: "لوبیا چیتی ۹۰۰ گرم سبلان", oldPrice: 589900, festPrice: 501491, profit: 88409 }
+    1: { title: "پنیر تاپینگ ۱۰۰۰ گرمی جلفا", oldPrice: 1415000, festPrice: 849000, profit: 566000 },
+    2: { title: "پنیر پیتزا رنده شده ۲۰۰۰ گرمی تانیس", oldPrice: 2134690, festPrice: 1280814, profit: 853876 },
+    3: { title: "ناگت مرغ پاکت ۱۰۰۰ گرمی ۲۰۲", oldPrice: 859200, festPrice: 498336, profit: 360864 },
+    4: { title: "آب گازدار لیمویی ال زاگو", oldPrice: 89000, festPrice: 57850, profit: 31150 },
+    5: { title: "روغن مایع ذرت ۱۳۵۰ گرمی توسکا لایت", oldPrice: 2175000, festPrice: 1087500, profit: 1087500 },
+    6: { title: "روغن ترکیبی ذرت ۱.۵ لیتر سایلنترو", oldPrice: 2095000, festPrice: 1257000, profit: 838000 },
+    7: { title: "چای ایرانی ۴۵۰ گرمی عطری گروس", oldPrice: 790000, festPrice: 379200, profit: 410800 },
+    8: { title: "مایع لباسشویی ژل رنگ ۲۷۰۰ گرمی پرسیل", oldPrice: 1053727, festPrice: 842982, profit: 210745 },
+    9: { title: "جرم‌گیر رقیق سرکج ۷۵۰ گرمی دوسی", oldPrice: 159500, festPrice: 108460, profit: 51040 },
+    10: { title: "خمیر دندان آنتی کویتی ۱۰۰ میلی کرند", oldPrice: 213460, festPrice: 138749, profit: 74711 }
 };
 
 // تبدیل ارقام به فارسی
@@ -69,3 +69,37 @@ window.handleBackdropClick = function(event) {
         window.closePriceModal();
     }
 };
+
+// منطق ساعت‌شمار معکوس تا پایان ۱۸ دی ۱۴۰۵ (۸ ژانویه ۲۰۲۷ ساعت ۲۳:۵۹:۵۹)
+const festivalEndDate = new Date("2027-01-08T23:59:59").getTime();
+
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = festivalEndDate - now;
+
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
+
+    if (distance <= 0) {
+        const countdownBox = document.querySelector(".countdown-container");
+        if (countdownBox) {
+            countdownBox.innerHTML = "<div class='expired-msg'>جشنواره یلدا به پایان رسید</div>";
+        }
+        return;
+    }
+
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+    if (daysEl) daysEl.innerText = toPersianDigits(String(days).padStart(2, '0'));
+    if (hoursEl) hoursEl.innerText = toPersianDigits(String(hours).padStart(2, '0'));
+    if (minutesEl) minutesEl.innerText = toPersianDigits(String(minutes).padStart(2, '0'));
+    if (secondsEl) secondsEl.innerText = toPersianDigits(String(seconds).padStart(2, '0'));
+}
+
+setInterval(updateCountdown, 1000);
+updateCountdown();
