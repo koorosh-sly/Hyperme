@@ -1,4 +1,4 @@
-// داده‌های نهایی ۱۰ کالای جشنواره یلدا (بر مبنای واحد تومان)
+// داده‌های نهایی ۱۰ کالای جشنواره یلدا - شعبه اکباتان (بر مبنای واحد تومان)
 const productsData = {
     1: { title: "پنیر تاپینگ ۱۰۰۰ گرمی جلفا", oldPrice: 1415000, festPrice: 849000, profit: 566000 },
     2: { title: "پنیر پیتزا رنده شده ۲۰۰۰ گرمی تانیس", oldPrice: 2134690, festPrice: 1280814, profit: 853876 },
@@ -12,6 +12,12 @@ const productsData = {
     10: { title: "خمیر دندان آنتی کویتی ۱۰۰ میلی کرند", oldPrice: 213460, festPrice: 138749, profit: 74711 }
 };
 
+// داده‌های کالاهای جشنواره یلدا - شعبه مهران (بر مبنای واحد تومان)
+const mehranProductsData = {
+    // مثال:
+    // 1: { title: "نام کالا", oldPrice: 1000000, festPrice: 600000, profit: 400000 }
+};
+
 // تبدیل ارقام به فارسی
 function toPersianDigits(num) {
     const farsiDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
@@ -23,9 +29,8 @@ function formatPriceFa(num) {
     return toPersianDigits(num.toLocaleString('en-US'));
 }
 
-// باز کردن مودال قیمت و سود
-window.openPriceModal = function(id) {
-    const data = productsData[id];
+// رندر مشترک مودال قیمت و سود
+function renderModalData(data) {
     if (!data) return;
 
     const modalTitle = document.getElementById('modalProductTitle');
@@ -52,6 +57,16 @@ window.openPriceModal = function(id) {
         `;
         modal.classList.add('active');
     }
+}
+
+// باز کردن مودال شعبه اکباتان
+window.openPriceModal = function(id) {
+    renderModalData(productsData[id]);
+};
+
+// باز کردن مودال شعبه مهران
+window.openMehranModal = function(id) {
+    renderModalData(mehranProductsData[id]);
 };
 
 // بستن مودال
