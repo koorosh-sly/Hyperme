@@ -17,21 +17,171 @@
   <meta http-equiv="Pragma" content="no-cache">
   <meta http-equiv="Expires" content="0">
 
-  <title>جشنواره یلدای هایپرمی اکباتان</title>
+  <title>فروشگاه‌های زنجیره‌ای هایپرمی - جشنواره یلدا</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-  <link rel="stylesheet" href="style.css?v=10">
+  <link rel="stylesheet" href="style.css?v=11">
+
+  <style>
+    /* استایل‌های اختصاصی صفحه اصلی لندینگ */
+    .landing-wrapper {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .banner-container {
+      width: 100%;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      background: #fff;
+    }
+
+    .banner-container img {
+      width: 100%;
+      height: auto;
+      display: block;
+      object-fit: cover;
+    }
+
+    .branch-selection-card {
+      background: #ffffff;
+      border-radius: 24px;
+      padding: 24px 16px;
+      box-shadow: 0 6px 25px rgba(0,0,0,0.06);
+      text-align: center;
+      border: 1px solid #f1f5f9;
+    }
+
+    .branch-selection-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .branches-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+
+    .branch-story-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-decoration: none;
+      background: #f8fafc;
+      border-radius: 20px;
+      padding: 20px 12px;
+      border: 2px solid #e2e8f0;
+      transition: all 0.25s ease;
+      position: relative;
+    }
+
+    .branch-story-card:active {
+      transform: scale(0.97);
+    }
+
+    .branch-story-card:hover {
+      border-color: #e6123d;
+      background: #fff;
+      box-shadow: 0 8px 20px rgba(230, 18, 61, 0.12);
+    }
+
+    .branch-avatar-ring {
+      width: 82px;
+      height: 82px;
+      border-radius: 50%;
+      padding: 3px;
+      background: linear-gradient(45deg, #e6123d, #f59e0b, #e6123d);
+      box-shadow: 0 4px 12px rgba(230, 18, 61, 0.25);
+      margin-bottom: 12px;
+      animation: pulseRing 3s infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    .branch-avatar-inner {
+      width: 100%;
+      height: 100%;
+      background: #ffffff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+    }
+
+    .branch-name {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .branch-city {
+      font-size: 0.85rem;
+      color: #64748b;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .branch-action-pill {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ffffff;
+      background: #e6123d;
+      padding: 6px 14px;
+      border-radius: 50px;
+      box-shadow: 0 2px 8px rgba(230, 18, 61, 0.3);
+    }
+
+    .festival-summary-box {
+      background: linear-gradient(135deg, #fff5f5 0%, #fff 100%);
+      border: 2px dashed #fca5a5;
+      border-radius: 20px;
+      padding: 18px 16px;
+      text-align: center;
+    }
+
+    .festival-summary-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      color: #b91c1c;
+      margin-bottom: 6px;
+    }
+
+    .festival-summary-desc {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #334155;
+      line-height: 1.6;
+    }
+  </style>
 </head>
 <body>
 
-  <!-- هدر سایت -->
+  <!-- هدر رسمی هایپرمی -->
   <header class="site-header">
     <div class="brand-logo-container">
-      <img src="logo.png" alt="لوگوی هایپرمی اکباتان" class="site-logo">
+      <img src="logo.png" alt="فروشگاه‌های زنجیره‌ای هایپرمی" class="site-logo">
     </div>
     <div class="festival-title">
-      <span class="festival-branch">شعبه شهرک اکباتان</span>
+      <h1 class="festival-branch" style="font-size: 1.35rem; margin-bottom: 4px;">فروشگاه‌های زنجیره‌ای هایپرمی</h1>
       <span class="festival-slogan">اینجا به جای همه جا</span>
-      <span class="festival-main blinking-text">جشنواره یلدای هایپرمی</span>
+      <span class="festival-main blinking-text">جشنواره بزرگ یلدا</span>
       <span style="font-size: 1.15rem; font-weight: 800; color: #fff; margin-top: 4px;">۴۰ شب، ۴۰۰ برنده</span>
       <span style="font-size: 0.95rem; font-weight: 700; color: #ffe4e6;">۸ آذر تا ۱۸ دی</span>
     </div>
@@ -63,122 +213,61 @@
     </div>
   </header>
 
-  <!-- نوار هایلایت شعبه‌ها (شبیه هایلایت اینستاگرام) -->
-  <section class="branch-highlights-bar" aria-label="انتخاب شعبه">
-    <a href="mehran.html" class="branch-highlight-item">
-      <div class="branch-ring">
-        <div class="branch-circle">
-          <img src="logo.png" alt="شعبه مهران" class="branch-circle-logo">
-        </div>
+  <!-- بدنه اصلی لندینگ -->
+  <main class="landing-wrapper">
+
+    <!-- بنر جشنواره (در صورت نبود فایل خودکار مخفی می‌شود) -->
+    <div class="banner-container" id="bannerBox">
+      <img src="banner.jpg" alt="جشنواره یلدای هایپرمی" onerror="this.parentElement.style.display='none'">
+    </div>
+
+    <!-- بخش انتخاب شعبه -->
+    <section class="branch-selection-card">
+      <div class="branch-selection-title">
+        <span>📍</span>
+        <span>شعبه مورد نظر خود را انتخاب کنید</span>
       </div>
-      <span class="branch-highlight-label">شعبه مهران</span>
-    </a>
-  </section>
 
-  <!-- لیست ۱۰ کالای منتخب جشنواره -->
-  <main class="products-grid">
+      <div class="branches-grid">
+        <!-- شعبه اکباتان -->
+        <a href="ekbatan.html" class="branch-story-card">
+          <div class="branch-avatar-ring">
+            <div class="branch-avatar-inner">🛒</div>
+          </div>
+          <span class="branch-name">شعبه اکباتان</span>
+          <span class="branch-city">تهران</span>
+          <span class="branch-action-pill">مشاهده تخفیف‌ها ←</span>
+        </a>
 
-    <!-- ۱ -->
-    <article class="product-card" onclick="openPriceModal(1)">
-      <div class="discount-badge discount--mega">🔥 ٪۴۰ تخفیف ویژه</div>
-      <p class="product-name">پنیر تاپینگ ۱۰۰۰ گرمی جلفا</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
+        <!-- شعبه مهران -->
+        <a href="mehran.html" class="branch-story-card">
+          <div class="branch-avatar-ring">
+            <div class="branch-avatar-inner">🏪</div>
+          </div>
+          <span class="branch-name">شعبه مهران</span>
+          <span class="branch-city">کرج</span>
+          <span class="branch-action-pill">مشاهده تخفیف‌ها ←</span>
+        </a>
+      </div>
+    </section>
 
-    <!-- ۲ -->
-    <article class="product-card" onclick="openPriceModal(2)">
-      <div class="discount-badge discount--mega">🔥 ٪۴۰ تخفیف ویژه</div>
-      <p class="product-name">پنیر پیتزا رنده شده ۲۰۰۰ گرمی تانیس</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۳ -->
-    <article class="product-card" onclick="openPriceModal(3)">
-      <div class="discount-badge discount--mega">🔥 ٪۴۲ تخفیف ویژه</div>
-      <p class="product-name">ناگت مرغ پاکت ۱۰۰۰ گرمی ۲۰۲</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۴ -->
-    <article class="product-card" onclick="openPriceModal(4)">
-      <div class="discount-badge discount--hot">🔥 ٪۳۵ تخفیف ویژه</div>
-      <p class="product-name">آب گازدار لیمویی ال زاگو</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۵ -->
-    <article class="product-card" onclick="openPriceModal(5)">
-      <div class="discount-badge discount--mega">🔥 ٪۵۰ تخفیف ویژه</div>
-      <p class="product-name">روغن مایع ذرت ۱۳۵۰ گرمی توسکا لایت</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۶ -->
-    <article class="product-card" onclick="openPriceModal(6)">
-      <div class="discount-badge discount--mega">🔥 ٪۴۰ تخفیف ویژه</div>
-      <p class="product-name">روغن ترکیبی ذرت ۱.۵ لیتر سایلنترو</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۷ -->
-    <article class="product-card" onclick="openPriceModal(7)">
-      <div class="discount-badge discount--mega">🔥 ٪۵۲ تخفیف ویژه</div>
-      <p class="product-name">چای ایرانی ۴۵۰ گرمی عطری گروس</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۸ -->
-    <article class="product-card" onclick="openPriceModal(8)">
-      <div class="discount-badge">٪۲۰ تخفیف ویژه</div>
-      <p class="product-name">مایع لباسشویی ژل رنگ ۲۷۰۰ گرمی پرسیل</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۹ -->
-    <article class="product-card" onclick="openPriceModal(9)">
-      <div class="discount-badge discount--hot">🔥 ٪۳۲ تخفیف ویژه</div>
-      <p class="product-name">جرم‌گیر رقیق سرکج ۷۵۰ گرمی دوسی</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۱۰ -->
-    <article class="product-card" onclick="openPriceModal(10)">
-      <div class="discount-badge discount--hot">🔥 ٪۳۵ تخفیف ویژه</div>
-      <p class="product-name">خمیر دندان آنتی کویتی ۱۰۰ میلی کرند</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
+    <!-- کادر شرایط قرعه‌کشی -->
+    <section class="festival-summary-box">
+      <div class="festival-summary-title">🎁 شرایط امتیاز قرعه‌کشی</div>
+      <div class="festival-summary-desc">
+        هر ۱ میلیون تومان خرید کالای منتخب جشنواره = ۱ امتیاز قرعه‌کشی ۴۰ شب ۴۰۰ برنده
+      </div>
+    </section>
 
   </main>
 
   <!-- فوتر -->
   <footer class="site-footer">
-    <div class="blinking-text-2" style="font-size: 1.15rem; line-height: 1.8; font-weight: 800; background: rgba(255,255,255,0.85); padding: 14px 20px; border-radius: 16px; display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 2px dashed #e6123d;">
-      🎁 هر ۱ میلیون تومان خرید کالای منتخب = یک امتیاز قرعه‌کشی
+    <div class="blinking-text-2" style="font-size: 1rem; line-height: 1.8; font-weight: 800; background: rgba(255,255,255,0.9); padding: 12px 18px; border-radius: 16px; display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 2px dashed #e6123d;">
+      فروشگاه‌های زنجیره‌ای هایپرمی • اینجا به جای همه جا
     </div>
   </footer>
 
-  <!-- پنجره پاپ‌آپ قیمت و سود (Modal) -->
-  <div id="priceModal" class="price-modal-backdrop" onclick="handleBackdropClick(event)">
-    <div class="price-modal-card">
-      <button class="modal-close-btn" onclick="closePriceModal()" aria-label="بستن">✕</button>
-      <div style="margin-bottom: 16px; padding-left: 20px;">
-        <h3 id="modalProductTitle" style="color: #1e293b; font-size: 1.05rem; line-height: 1.4; font-weight: 800;">-</h3>
-      </div>
-      <div id="priceModalBody"></div>
-      <button class="modal-btn-confirm" onclick="closePriceModal()">متوجه شدم</button>
-    </div>
-  </div>
-
-  <script src="app.js?v=10"></script>
+  <script src="app.js?v=11"></script>
 </body>
 </html>
