@@ -1,187 +1,178 @@
-<!DOCTYPE html>
-<html lang="fa" dir="rtl">
-<head>
-  <!-- Google tag (gtag.js) -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XQC6T5L1RC"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XQC6T5L1RC');
-  </script>
+// داده‌های نهایی ۱۰ کالای جشنواره یلدا - شعبه اکباتان (بر مبنای واحد تومان)
+const productsData = {
+    1: { title: "پنیر تاپینگ ۱۰۰۰ گرمی جلفا", oldPrice: 1415000, festPrice: 849000, profit: 566000 },
+    2: { title: "پنیر پیتزا رنده شده ۲۰۰۰ گرمی تانیس", oldPrice: 2134690, festPrice: 1280814, profit: 853876 },
+    3: { title: "ناگت مرغ پاکت ۱۰۰۰ گرمی ۲۰۲", oldPrice: 859200, festPrice: 498336, profit: 360864 },
+    4: { title: "آب گازدار لیمویی ال زاگو", oldPrice: 89000, festPrice: 57850, profit: 31150 },
+    5: { title: "روغن مایع ذرت ۱۳۵۰ گرمی توسکا لایت", oldPrice: 2175000, festPrice: 1087500, profit: 1087500 },
+    6: { title: "روغن ترکیبی ذرت ۱.۵ لیتر سایلنترو", oldPrice: 2095000, festPrice: 1257000, profit: 838000 },
+    7: { title: "چای ایرانی ۴۵۰ گرمی عطری گروس", oldPrice: 790000, festPrice: 379200, profit: 410800 },
+    8: { title: "مایع لباسشویی ژل رنگ ۲۷۰۰ گرمی پرسیل", oldPrice: 1053727, festPrice: 842982, profit: 210745 },
+    9: { title: "جرم‌گیر رقیق سرکج ۷۵۰ گرمی دوسی", oldPrice: 159500, festPrice: 108460, profit: 51040 },
+    10: { title: "خمیر دندان آنتی کویتی ۱۰۰ میلی کرند", oldPrice: 213460, festPrice: 138749, profit: 74711 }
+};
 
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
-  <meta http-equiv="Pragma" content="no-cache">
-  <meta http-equiv="Expires" content="0">
+// داده‌های نهایی ۱۰ کالای جشنواره یلدا - شعبه مهران (بر مبنای واحد تومان)
+const mehranProductsData = {
+    1: {
+        title: "پنیر پیتزا موزارلا ۱ کیلوگرمی جلفا",
+        oldPrice: 1611400,
+        festPrice: 968400,
+        profit: 643000
+    },
+    2: {
+        title: "کوردن بلو ۴۰۰ گرمی ۲۰۲",
+        oldPrice: 497400,
+        festPrice: 338232,
+        profit: 159168
+    },
+    3: {
+        title: "ماست دبه سبو پرچرب ۱۸۰۰ گرمی هراز",
+        oldPrice: 438000,
+        festPrice: 341640,
+        profit: 96360
+    },
+    4: {
+        title: "مایع دستشویی ۳۶۰۰ گرمی لطیفه",
+        oldPrice: 955500,
+        festPrice: 621075,
+        profit: 334425
+    },
+    5: {
+        title: "شامپو آرگان ۲۰۰ گرمی ایروکس",
+        oldPrice: 419300,
+        festPrice: 293510,
+        profit: 125790
+    },
+    6: {
+        title: "مربای توت‌فرنگی ۵۷۰ گرمی شانا",
+        oldPrice: 450000,
+        festPrice: 315000,
+        profit: 135000
+    },
+    7: {
+        title: "چای ایرانی ساده و عطری ۴۵۰ گرمی گروس",
+        oldPrice: 790000,
+        festPrice: 379200,
+        profit: 410800
+    },
+    8: {
+        title: "پودر قهوه فوری گلد ۱۰۰ گرمی مولتی‌کافه",
+        oldPrice: 1390000,
+        festPrice: 1042500,
+        profit: 347500
+    },
+    9: {
+        title: "روغن مخصوص سرخ‌کردنی آفتابگردان، زیتون و ذرت ۱۵۰۰ میلی‌لیتری وجین سبز",
+        oldPrice: 1698000,
+        festPrice: 849000,
+        profit: 849000
+    },
+    10: {
+        title: "روغن سرخ‌کردنی آماج",
+        oldPrice: 2158800,
+        festPrice: 1079400,
+        profit: 1079400
+    }
+};
 
-  <title>جشنواره یلدای هایپرمی - شعبه مهران</title>
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-  <link rel="stylesheet" href="style.css?v=10">
-</head>
-<body>
+// تبدیل ارقام به فارسی
+function toPersianDigits(num) {
+    const farsiDigits = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+    return num.toString().replace(/\d/g, x => farsiDigits[x]);
+}
 
-  <!-- هدر صفحه شعبه مهران -->
-  <header class="site-header">
-    <div class="brand-logo-container">
-      <img src="logo.png" alt="لوگوی هایپرمی شعبه مهران" class="site-logo">
-    </div>
+// فرمت سه‌رقمی قیمت‌ها
+function formatPriceFa(num) {
+    return toPersianDigits(num.toLocaleString('en-US'));
+}
 
-    <div class="festival-title">
-      <span class="festival-branch">شعبه مهران (کرج)</span>
-      <span class="festival-slogan">اینجا به جای همه جا</span>
-      <span class="festival-main blinking-text">جشنواره یلدای هایپرمی</span>
-      <span style="font-size: 1.15rem; font-weight: 800; color: #fff; margin-top: 4px;">۴۰ شب، ۴۰۰ برنده</span>
-      <span style="font-size: 0.95rem; font-weight: 700; color: #ffe4e6;">۸ آذر تا ۱۸ دی</span>
-    </div>
+// رندر مشترک مودال قیمت و سود
+function renderModalData(data) {
+    if (!data) return;
 
-    <!-- ساعت‌شمار پایان جشنواره -->
-    <div class="countdown-container">
-      <span class="countdown-title">⏳ فرصت باقی‌مانده تا پایان جشنواره یلدا:</span>
+    const modalTitle = document.getElementById('modalProductTitle');
+    const modalBody = document.getElementById('priceModalBody');
+    const modal = document.getElementById('priceModal');
 
-      <div class="countdown">
-        <div class="time-box">
-          <span class="time-value" id="days">۰۰</span>
-          <span class="time-label">روز</span>
-        </div>
+    if (modalTitle && modalBody && modal) {
+        modalTitle.innerText = data.title;
+        modalBody.innerHTML = `
+            <div style="text-align: right; line-height: 2; font-size: 1.05rem;">
+                <p class="modal-price-row">
+                    <span class="label"><strong>قیمت مصرف‌کننده:</strong></span>
+                    <span class="old-price-val">${formatPriceFa(data.oldPrice)} تومان</span>
+                </p>
+                <p class="modal-price-row">
+                    <span class="label"><strong>قیمت هایپرمی:</strong></span>
+                    <span class="fest-price-val">${formatPriceFa(data.festPrice)} تومان</span>
+                </p>
+                <div class="modal-profit-box">
+                    <span class="profit-label">🎉 سود شما:</span>
+                    <span class="profit-val">${formatPriceFa(data.profit)} تومان</span>
+                </div>
+            </div>
+        `;
+        modal.classList.add('active');
+    }
+}
 
-        <span class="time-separator">:</span>
+// باز کردن مودال شعبه اکباتان
+window.openPriceModal = function(id) {
+    renderModalData(productsData[id]);
+};
 
-        <div class="time-box">
-          <span class="time-value" id="hours">۰۰</span>
-          <span class="time-label">ساعت</span>
-        </div>
+// باز کردن مودال شعبه مهران
+window.openMehranModal = function(id) {
+    renderModalData(mehranProductsData[id]);
+};
 
-        <span class="time-separator">:</span>
+// بستن مودال
+window.closePriceModal = function() {
+    const modal = document.getElementById('priceModal');
+    if (modal) {
+        modal.classList.remove('active');
+    }
+};
 
-        <div class="time-box">
-          <span class="time-value" id="minutes">۰۰</span>
-          <span class="time-label">دقیقه</span>
-        </div>
+// بستن مودال با کلیک روی پس‌زمینه
+window.handleBackdropClick = function(event) {
+    const modal = document.getElementById('priceModal');
+    if (event.target === modal) {
+        window.closePriceModal();
+    }
+};
 
-        <span class="time-separator">:</span>
+// منطق ساعت‌شمار معکوس تا پایان ۱۸ دی ۱۴۰۵
+const festivalEndDate = new Date("2027-01-08T23:59:59").getTime();
 
-        <div class="time-box">
-          <span class="time-value" id="seconds">۰۰</span>
-          <span class="time-label">ثانیه</span>
-        </div>
-      </div>
-    </div>
-  </header>
+function updateCountdown() {
+    const now = new Date().getTime();
+    const distance = festivalEndDate - now;
 
-  <!-- دکمه بازگشت به شعبه اکباتان -->
-  <div class="branch-back-bar">
-    <a href="index.html" class="branch-back-btn">← بازگشت به شعبه اکباتان</a>
-  </div>
+    const daysEl = document.getElementById("days");
+    const hoursEl = document.getElementById("hours");
+    const minutesEl = document.getElementById("minutes");
+    const secondsEl = document.getElementById("seconds");
 
-  <!-- لیست ۱۰ کالای منتخب شعبه مهران -->
-  <main id="mehran-products-grid" class="products-grid">
+    if (distance <= 0) {
+        const countdownBox = document.querySelector(".countdown-container");
+        if (countdownBox) {
+            countdownBox.innerHTML = "<div class='expired-msg'>جشنواره یلدا به پایان رسید</div>";
+        }
+        return;
+    }
 
-    <!-- ۱ -->
-    <article class="product-card" onclick="openMehranModal(1)">
-      <div class="discount-badge discount--mega">🔥 ٪۴۰ تخفیف ویژه</div>
-      <p class="product-name">پنیر پیتزا موزارلا ۱ کیلوگرمی جلفا</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی - شعبه مهران</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
+    const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((distance % (1000 * 60)) / 1000);
 
-    <!-- ۲ -->
-    <article class="product-card" onclick="openMehranModal(2)">
-      <div class="discount-badge discount--hot">🔥 ٪۳۲ تخفیف ویژه</div>
-      <p class="product-name">کوردن بلو ۴۰۰ گرمی ۲۰۲</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی - شعبه مهران</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
+    if (daysEl) daysEl.innerText = toPersianDigits(String(days).padStart(2, '0'));
+    if (hoursEl) hoursEl.innerText = toPersianDigits(String(hours).padStart(2, '0'));
+    if (minutesEl) minutesEl.innerText = toPersianDigits(String(minutes).padStart(2, '0'));
+    if (secondsEl) secondsEl.innerText = toPersianDigits(String(seconds).padStart(2, '0'));
+}
 
-    <!-- ۳ -->
-    <article class="product-card" onclick="openMehranModal(3)">
-      <div class="discount-badge">٪۲۲ تخفیف ویژه</div>
-      <p class="product-name">ماست دبه سبو پرچرب ۱۸۰۰ گرمی هراز</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی - شعبه مهران</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۴ -->
-    <article class="product-card" onclick="openMehranModal(4)">
-      <div class="discount-badge discount--hot">🔥 ٪۳۵ تخفیف ویژه</div>
-      <p class="product-name">مایع دستشویی ۳۶۰۰ گرمی لطیفه</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی - شعبه مهران</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۵ -->
-    <article class="product-card" onclick="openMehranModal(5)">
-      <div class="discount-badge discount--hot">🔥 ٪۳۰ تخفیف ویژه</div>
-      <p class="product-name">شامپو آرگان ۲۰۰ گرمی ایروکس</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی - شعبه مهران</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۶ -->
-    <article class="product-card" onclick="openMehranModal(6)">
-      <div class="discount-badge discount--hot">🔥 ٪۳۰ تخفیف ویژه</div>
-      <p class="product-name">مربای توت‌فرنگی ۵۷۰ گرمی شانا</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی - شعبه مهران</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۷ -->
-    <article class="product-card" onclick="openMehranModal(7)">
-      <div class="discount-badge discount--mega">🔥 ٪۵۲ تخفیف ویژه</div>
-      <p class="product-name">چای ایرانی ساده و عطری ۴۵۰ گرمی گروس</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی - شعبه مهران</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۸ -->
-    <article class="product-card" onclick="openMehranModal(8)">
-      <div class="discount-badge">٪۲۵ تخفیف ویژه</div>
-      <p class="product-name">پودر قهوه فوری گلد ۱۰۰ گرمی مولتی‌کافه</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی - شعبه مهران</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۹ -->
-    <article class="product-card" onclick="openMehranModal(9)">
-      <div class="discount-badge discount--mega">🔥 ٪۵۰ تخفیف ویژه</div>
-      <p class="product-name">روغن مخصوص سرخ‌کردنی آفتابگردان، زیتون و ذرت ۱۵۰۰ میلی‌لیتری وجین سبز</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی - شعبه مهران</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-    <!-- ۱۰ -->
-    <article class="product-card" onclick="openMehranModal(10)">
-      <div class="discount-badge discount--mega">🔥 ٪۵۰ تخفیف ویژه</div>
-      <p class="product-name">روغن سرخ‌کردنی آماج</p>
-      <span class="product-detail">کالای جشنواره یلدای هایپرمی - شعبه مهران</span>
-      <span class="card-hint">🔍 برای مشاهده قیمت و سود لمس کنید</span>
-    </article>
-
-  </main>
-
-  <!-- فوتر -->
-  <footer class="site-footer">
-    <div class="blinking-text-2" style="font-size: 1.15rem; line-height: 1.8; font-weight: 800; background: rgba(255,255,255,0.85); padding: 14px 20px; border-radius: 16px; display: inline-block; box-shadow: 0 4px 15px rgba(0,0,0,0.06); border: 2px dashed #e6123d;">
-      🎁 هر ۱ میلیون تومان خرید کالای منتخب = یک امتیاز قرعه‌کشی
-    </div>
-  </footer>
-
-  <!-- پنجره پاپ‌آپ قیمت و سود -->
-  <div id="priceModal" class="price-modal-backdrop" onclick="handleBackdropClick(event)">
-    <div class="price-modal-card">
-      <button class="modal-close-btn" onclick="closePriceModal()" aria-label="بستن">✕</button>
-
-      <div style="margin-bottom: 16px; padding-left: 20px;">
-        <h3 id="modalProductTitle" style="color: #1e293b; font-size: 1.05rem; line-height: 1.4; font-weight: 800;">-</h3>
-      </div>
-
-      <div id="priceModalBody"></div>
-
-      <button class="modal-btn-confirm" onclick="closePriceModal()">متوجه شدم</button>
-    </div>
-  </div>
-
-  <script src="app.js?v=11"></script>
-</body>
-</html>
+setInterval(updateCountdown, 1000);
+updateCountdown();
