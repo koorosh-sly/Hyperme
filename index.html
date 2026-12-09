@@ -169,6 +169,174 @@
       color: #334155;
       line-height: 1.6;
     }
+
+    /* استایل‌های ویجت پشتیبانی و فرم ارسال پیام */
+    .support-float-btn {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      background: linear-gradient(135deg, #e6123d, #b91c1c);
+      color: #ffffff;
+      width: 58px;
+      height: 58px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 8px 24px rgba(230, 18, 61, 0.35);
+      cursor: pointer;
+      z-index: 999;
+      border: 2px solid #ffffff;
+      transition: all 0.3s ease;
+    }
+
+    .support-float-btn:hover {
+      transform: scale(1.08);
+      box-shadow: 0 10px 28px rgba(230, 18, 61, 0.45);
+    }
+
+    .support-modal-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+      backdrop-filter: blur(4px);
+    }
+
+    .support-card {
+      background: #ffffff;
+      width: 100%;
+      max-width: 430px;
+      border-radius: 24px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      position: relative;
+      animation: modalFadeIn 0.25s ease-out;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .support-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .support-card-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #0f172a;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .support-close-btn {
+      background: #f1f5f9;
+      border: none;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: #64748b;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .support-close-btn:hover {
+      background: #fee2e2;
+      color: #e6123d;
+    }
+
+    .support-subtitle {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-bottom: 18px;
+    }
+
+    .support-field {
+      margin-bottom: 14px;
+      text-align: right;
+    }
+
+    .support-field label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 6px;
+    }
+
+    .support-field input,
+    .support-field textarea {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid #e2e8f0;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.9rem;
+      box-sizing: border-box;
+      outline: none;
+      transition: border-color 0.2s;
+      background: #f8fafc;
+    }
+
+    .support-field input:focus,
+    .support-field textarea:focus {
+      border-color: #e6123d;
+      background: #ffffff;
+    }
+
+    .support-file-input {
+      padding: 8px 12px !important;
+      font-size: 0.82rem !important;
+    }
+
+    .support-submit-btn {
+      width: 100%;
+      background: #e6123d;
+      color: #ffffff;
+      border: none;
+      padding: 13px;
+      border-radius: 12px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: background 0.2s;
+      box-shadow: 0 4px 12px rgba(230, 18, 61, 0.25);
+    }
+
+    .support-submit-btn:hover {
+      background: #b91c1c;
+    }
+
+    .support-submit-btn:disabled {
+      background: #94a3b8;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    #supportAlert {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-align: center;
+      min-height: 20px;
+    }
   </style>
 </head>
 <body>
@@ -216,13 +384,6 @@
   <!-- بدنه اصلی لندینگ -->
   <main class="landing-wrapper">
 
-        <!-- بنر جشنواره
-    <div class="banner-container" id="bannerBox">
-      <img src="banner.jpg" alt="جشنواره یلدای هایپرمی" onerror="this.parentElement.style.display='none'">
-    </div>
-    -->
-
-
     <!-- بخش انتخاب شعبه -->
     <section class="branch-selection-card">
       <div class="branch-selection-title">
@@ -262,6 +423,53 @@
     </section>
 
   </main>
+
+  <!-- دکمه شناور پشتیبانی -->
+  <button class="support-float-btn" id="openChatBtn" title="ارسال پیام و پشتیبانی">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+    </svg>
+  </button>
+
+  <!-- پنجره پاپ‌آپ ارسال پیام -->
+  <div class="support-modal-overlay" id="chatModal">
+    <div class="support-card">
+      <div class="support-card-header">
+        <div class="support-card-title">
+          <span>💬</span>
+          <span>ارتباط با پشتیبانی هایپرمی</span>
+        </div>
+        <button class="support-close-btn" id="closeChatBtn">&times;</button>
+      </div>
+      <div class="support-subtitle">انتقادات، پیشنهادات یا تصویر فاکتور/کالای خود را ارسال کنید:</div>
+
+      <form id="supportForm">
+        <div class="support-field">
+          <label>نام و نام‌خانوادگی</label>
+          <input type="text" id="custName" placeholder="مثلاً: علی محمدی" required>
+        </div>
+
+        <div class="support-field">
+          <label>شماره تماس</label>
+          <input type="tel" id="custPhone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
+        </div>
+
+        <div class="support-field">
+          <label>متن پیام</label>
+          <textarea id="custMsg" rows="3" placeholder="متن پیام یا توضیحات خود را بنویسید..." required></textarea>
+        </div>
+
+        <div class="support-field">
+          <label>ارسال تصویر (اختیاری)</label>
+          <input type="file" id="custPhoto" class="support-file-input" accept="image/*">
+        </div>
+
+        <button type="submit" class="support-submit-btn" id="submitChatBtn">ارسال پیام</button>
+        <div id="supportAlert"></div>
+      </form>
+    </div>
+  </div>
+
   <!-- فوتر -->
   <footer class="site-footer" style="text-align: center; margin: 30px auto 15px;">
     <div style="font-size: 12px; color: #666; line-height: 2;">
@@ -274,7 +482,63 @@
   </footer>
 
   <script src="app.js?v=11"></script>
+
+  <!-- جاوااسکریپت ارسال فرم به ورکر و پیام‌رسان بله -->
+  <script>
+    const chatModal = document.getElementById('chatModal');
+    const openChatBtn = document.getElementById('openChatBtn');
+    const closeChatBtn = document.getElementById('closeChatBtn');
+    const supportForm = document.getElementById('supportForm');
+    const submitChatBtn = document.getElementById('submitChatBtn');
+    const supportAlert = document.getElementById('supportAlert');
+
+    openChatBtn.onclick = () => { chatModal.style.display = 'flex'; };
+    closeChatBtn.onclick = () => { chatModal.style.display = 'none'; };
+    window.onclick = (e) => { if (e.target === chatModal) chatModal.style.display = 'none'; };
+
+    supportForm.onsubmit = async (e) => {
+      e.preventDefault();
+      submitChatBtn.disabled = true;
+      submitChatBtn.innerText = 'در حال ارسال پیام...';
+      supportAlert.innerText = '';
+
+      const formData = new FormData();
+      formData.append('name', document.getElementById('custName').value.trim());
+      formData.append('phone', document.getElementById('custPhone').value.trim());
+      formData.append('message', document.getElementById('custMsg').value.trim());
+
+      const fileInput = document.getElementById('custPhoto');
+      if (fileInput.files[0]) {
+        formData.append('photo', fileInput.files[0]);
+      }
+
+      try {
+        const response = await fetch('https://site-feedback-api.koorosh-soleimani.workers.dev', {
+          method: 'POST',
+          body: formData
+        });
+
+        const result = await response.json();
+
+        if (result.ok) {
+          supportAlert.style.color = '#15803d';
+          supportAlert.innerText = '✅ پیام شما با موفقیت ثبت شد و به پشتیبانی ارسال گردید.';
+          supportForm.reset();
+          setTimeout(() => {
+            chatModal.style.display = 'none';
+            supportAlert.innerText = '';
+          }, 3000);
+        } else {
+          throw new Error();
+        }
+      } catch (err) {
+        supportAlert.style.color = '#dc2626';
+        supportAlert.innerText = '❌ متأسفانه خطا در برقراری ارتباط رخ داد. مجدداً تلاش کنید.';
+      } finally {
+        submitChatBtn.disabled = false;
+        submitChatBtn.innerText = 'ارسال پیام';
+      }
+    };
+  </script>
 </body>
 </html>
-
-  
