@@ -19,7 +19,7 @@
 
   <title>فروشگاه‌های زنجیره‌ای هایپرمی - جشنواره یلدا</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
-  <link rel="stylesheet" href="style.css?v=11">
+  <link rel="stylesheet" href="style.css?v=13">
 
   <style>
     /* استایل‌های اختصاصی صفحه اصلی لندینگ */
@@ -30,22 +30,6 @@
       display: flex;
       flex-direction: column;
       gap: 20px;
-    }
-
-    .banner-container {
-      width: 100%;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.12);
-      border: 2px solid rgba(255, 255, 255, 0.9);
-      background: #fff;
-    }
-
-    .banner-container img {
-      width: 100%;
-      height: auto;
-      display: block;
-      object-fit: cover;
     }
 
     .branch-selection-card {
@@ -170,32 +154,65 @@
       line-height: 1.6;
     }
 
-    /* استایل‌های ویجت پشتیبانی و فرم ارسال پیام */
+    /* بنر پیش‌نمایش مسابقه و پیام‌ها */
+    .contest-banner-box {
+      background: #ffffff;
+      border: 2px solid #fee2e2;
+      border-radius: 20px;
+      padding: 18px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(230, 18, 61, 0.05);
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .contest-banner-box:hover {
+      transform: translateY(-2px);
+      border-color: #e6123d;
+    }
+
+    .badge-soon {
+      background: #fef08a;
+      color: #854d0e;
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 20px;
+      border: 1px solid #facc15;
+      display: inline-block;
+      vertical-align: middle;
+      margin-right: 6px;
+    }
+
+    /* دکمه شناور کپسولی */
     .support-float-btn {
       position: fixed;
-      bottom: 24px;
-      left: 24px;
+      bottom: 22px;
+      left: 18px;
       background: linear-gradient(135deg, #e6123d, #b91c1c);
       color: #ffffff;
-      width: 58px;
-      height: 58px;
-      border-radius: 50%;
+      padding: 10px 16px;
+      border-radius: 50px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 8px;
       box-shadow: 0 8px 24px rgba(230, 18, 61, 0.35);
       cursor: pointer;
       z-index: 999;
       border: 2px solid #ffffff;
       transition: all 0.3s ease;
+      font-size: 0.88rem;
+      font-weight: 700;
+      font-family: inherit;
     }
 
     .support-float-btn:hover {
-      transform: scale(1.08);
+      transform: translateY(-3px) scale(1.03);
       box-shadow: 0 10px 28px rgba(230, 18, 61, 0.45);
     }
 
-    .support-modal-overlay {
+    /* پاپ‌آپ‌ها */
+    .modal-overlay {
       position: fixed;
       top: 0;
       left: 0;
@@ -210,30 +227,32 @@
       backdrop-filter: blur(4px);
     }
 
-    .support-card {
+    .popup-card {
       background: #ffffff;
       width: 100%;
-      max-width: 430px;
+      max-width: 440px;
+      max-height: 90vh;
+      overflow-y: auto;
       border-radius: 24px;
       padding: 24px 20px;
-      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+      box-shadow: 0 20px 45px rgba(0,0,0,0.22);
       position: relative;
-      animation: modalFadeIn 0.25s ease-out;
+      animation: modalFadeIn 0.3s cubic-bezier(0.16, 1, 0.3, 1);
     }
 
     @keyframes modalFadeIn {
-      from { opacity: 0; transform: translateY(12px) scale(0.97); }
+      from { opacity: 0; transform: translateY(18px) scale(0.96); }
       to { opacity: 1; transform: translateY(0) scale(1); }
     }
 
-    .support-card-header {
+    .popup-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 6px;
+      margin-bottom: 12px;
     }
 
-    .support-card-title {
+    .popup-title {
       font-size: 1.15rem;
       font-weight: 800;
       color: #0f172a;
@@ -242,7 +261,7 @@
       gap: 6px;
     }
 
-    .support-close-btn {
+    .popup-close-btn {
       background: #f1f5f9;
       border: none;
       width: 32px;
@@ -257,19 +276,47 @@
       transition: all 0.2s;
     }
 
-    .support-close-btn:hover {
+    .popup-close-btn:hover {
       background: #fee2e2;
       color: #e6123d;
     }
 
-    .support-subtitle {
-      font-size: 0.85rem;
-      color: #64748b;
-      margin-bottom: 18px;
+    .intro-list {
+      list-style: none;
+      padding: 0;
+      margin: 16px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
+    .intro-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #f8fafc;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+      font-size: 0.88rem;
+      color: #334155;
+      line-height: 1.5;
+    }
+
+    .intro-item strong {
+      color: #0f172a;
+    }
+
+    .intro-timer-bar {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      text-align: center;
+      margin-top: 14px;
+    }
+
+    /* فرم ثبت پیام */
     .support-field {
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       text-align: right;
     }
 
@@ -282,9 +329,10 @@
     }
 
     .support-field input,
+    .support-field select,
     .support-field textarea {
       width: 100%;
-      padding: 11px 14px;
+      padding: 10px 14px;
       border: 1.5px solid #e2e8f0;
       border-radius: 12px;
       font-family: inherit;
@@ -296,6 +344,7 @@
     }
 
     .support-field input:focus,
+    .support-field select:focus,
     .support-field textarea:focus {
       border-color: #e6123d;
       background: #ffffff;
@@ -318,6 +367,7 @@
       cursor: pointer;
       transition: background 0.2s;
       box-shadow: 0 4px 12px rgba(230, 18, 61, 0.25);
+      margin-top: 6px;
     }
 
     .support-submit-btn:hover {
@@ -422,49 +472,118 @@
       </div>
     </section>
 
+    <!-- کادر ویژه جشنواره و صدای مشتری -->
+    <section class="contest-banner-box" onclick="document.getElementById('openChatBtn').click()">
+      <div style="font-size: 1.08rem; font-weight: 800; color: #b91c1c; margin-bottom: 6px;">
+        📸 چالش عکس یلدایی <span class="badge-soon">به‌زودی</span> & صدای مشتری
+      </div>
+      <div style="font-size: 0.88rem; color: #475569; line-height: 1.6; margin-bottom: 10px;">
+        درخواست کالا، انتقادات و پیشنهادات خود را ثبت کنید (مسابقه عکاسی با قاب یلدا به‌زودی فعال می‌شود!)
+      </div>
+      <span style="display: inline-block; background: #e6123d; color: #fff; font-size: 0.8rem; font-weight: 700; padding: 6px 14px; border-radius: 50px;">
+        ثبت پیام و ارتباط با مدیریت ←
+      </span>
+    </section>
+
   </main>
 
-  <!-- دکمه شناور پشتیبانی -->
-  <button class="support-float-btn" id="openChatBtn" title="ارسال پیام و پشتیبانی">
-    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+  <!-- دکمه شناور کپسولی مسابقه و ارتباط -->
+  <button class="support-float-btn" id="openChatBtn" title="ارتباط با ما و مسابقه یلدا">
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
       <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
     </svg>
+    <span>ارتباط با ما / صدای مشتری</span>
   </button>
 
-  <!-- پنجره پاپ‌آپ ارسال پیام -->
-  <div class="support-modal-overlay" id="chatModal">
-    <div class="support-card">
-      <div class="support-card-header">
-        <div class="support-card-title">
-          <span>💬</span>
-          <span>ارتباط با پشتیبانی هایپرمی</span>
+  <!-- ۱. پاپ‌آپ خوش‌آمدگویی و راهنمای جشنواره (باز شدن خودکار) -->
+  <div class="modal-overlay" id="introModal">
+    <div class="popup-card">
+      <div class="popup-header">
+        <div class="popup-title">
+          <span>🍉</span>
+          <span>همراه با جشنواره یلدای هایپرمی</span>
         </div>
-        <button class="support-close-btn" id="closeChatBtn">&times;</button>
+        <button class="popup-close-btn" id="closeIntroBtn">&times;</button>
       </div>
-      <div class="support-subtitle">انتقادات، پیشنهادات یا تصویر فاکتور/کالای خود را ارسال کنید:</div>
+
+      <p style="font-size: 0.9rem; color: #475569; line-height: 1.6; margin-top: 4px;">
+        مشتری گرامی، از طریق <strong>دکمه قرمز پایین صفحه</strong> می‌توانید مستقیماً با مدیریت در ارتباط باشید:
+      </p>
+
+      <ul class="intro-list">
+        <li class="intro-item">
+          <span>📸</span>
+          <div>
+            <strong>مسابقه بزرگ «قاب خاطره یلدا»</strong> <span class="badge-soon">به‌زودی</span><br>
+            امکان ثبت و ارسال عکس‌های یادگاری شما با استند یلدای فروشگاه با جوایز نفیس به‌زودی آغاز خواهد شد!
+          </div>
+        </li>
+        <li class="intro-item">
+          <span>🛒</span>
+          <div><strong>درخواست کالای دلخواه:</strong> کالایی مدنظرتان هست که پیدا نکردید؟ به ما اعلام کنید تا تأمین کنیم.</div>
+        </li>
+        <li class="intro-item">
+          <span>💡</span>
+          <div><strong>صدای مشتری:</strong> هرگونه پیشنهاد، انتقاد یا سوال درباره جشنواره را به دست ما برسانید.</div>
+        </li>
+      </ul>
+
+      <button type="button" class="support-submit-btn" id="understandBtn" style="margin-top: 10px;">
+        متوجه شدم 👍
+      </button>
+
+      <div class="intro-timer-bar">
+        بسته شدن خودکار پنجره در <span id="introSeconds">۲۰</span> ثانیه...
+      </div>
+    </div>
+  </div>
+
+  <!-- ۲. پنجره پاپ‌آپ ارسال فرم و عکس -->
+  <div class="modal-overlay" id="chatModal">
+    <div class="popup-card">
+      <div class="popup-header">
+        <div class="popup-title">
+          <span>📮</span>
+          <span>ارتباط مستقیم با هایپرمی</span>
+        </div>
+        <button class="popup-close-btn" id="closeChatBtn">&times;</button>
+      </div>
+      <div style="font-size: 0.85rem; color: #64748b; margin-bottom: 16px; line-height: 1.5;">
+        ثبت درخواست کالا، انتقاد، پیشنهاد و سوالات جشنواره:
+      </div>
 
       <form id="supportForm">
         <div class="support-field">
+          <label>موضوع پیام</label>
+          <select id="custTopic" required>
+            <option value="🛒 درخواست کالای دلخواه یا ناموجود">🛒 درخواست کالای دلخواه یا ناموجود</option>
+            <option value="💡 پیشنهاد یا انتقاد از شعبه">💡 پیشنهاد یا انتقاد از فروشگاه</option>
+            <option value="❓ سوال درباره قرعه‌کشی و تخفیف‌ها">❓ سوال درباره جشنواره و قرعه‌کشی</option>
+            <option value="📸 مسابقه عکاسی قاب یلدا (پیش‌ثبت‌نام)">📸 مسابقه عکاسی قاب یلدا (به‌زودی)</option>
+          </select>
+        </div>
+
+        <div class="support-field">
           <label>نام و نام‌خانوادگی</label>
-          <input type="text" id="custName" placeholder="مثلاً: علی محمدی" required>
+          <input type="text" id="custName" placeholder="مثلاً: کوروش سلیمانی" required>
         </div>
 
         <div class="support-field">
           <label>شماره تماس</label>
-          <input type="tel" id="custPhone" placeholder="۰۹۱۲۳۴۵۶۷۸۹" required>
+          <input type="tel" id="custPhone" placeholder="۰۹۱۲..." required>
         </div>
 
         <div class="support-field">
-          <label>متن پیام</label>
-          <textarea id="custMsg" rows="3" placeholder="متن پیام یا توضیحات خود را بنویسید..." required></textarea>
+          <label>متن پیام / توضیحات</label>
+          <textarea id="custMsg" rows="3" placeholder="نام کالای دلخواه، پیشنهاد، انتقاد یا متن شما..."></textarea>
         </div>
 
         <div class="support-field">
-          <label>ارسال تصویر (اختیاری)</label>
+          <label>پیوست تصویر یا فاکتور (اختیاری)</label>
           <input type="file" id="custPhoto" class="support-file-input" accept="image/*">
         </div>
 
-        <button type="submit" class="support-submit-btn" id="submitChatBtn">ارسال پیام</button>
+        <button type="submit" class="support-submit-btn" id="submitChatBtn">ارسال به مدیریت</button>
         <div id="supportAlert"></div>
       </form>
     </div>
@@ -481,10 +600,43 @@
     </div>
   </footer>
 
-  <script src="app.js?v=11"></script>
+  <script src="app.js?v=13"></script>
 
-  <!-- جاوااسکریپت ارسال فرم به ورکر و پیام‌رسان بله -->
+  <!-- اسکریپت‌های مدیریت پاپ‌آپ‌ها و ارسال فرم -->
   <script>
+    // --- مدیریت پاپ‌آپ خودکار راهنما (۲۰ ثانیه) ---
+    const introModal = document.getElementById('introModal');
+    const closeIntroBtn = document.getElementById('closeIntroBtn');
+    const understandBtn = document.getElementById('understandBtn');
+    const introSecondsSpan = document.getElementById('introSeconds');
+
+    let timeLeft = 20;
+    let introTimer = null;
+
+    function closeIntro() {
+      introModal.style.display = 'none';
+      if (introTimer) clearInterval(introTimer);
+    }
+
+    // باز شدن پاپ‌آپ راهنما ۱ ثانیه پس از لود صفحه
+    window.addEventListener('load', () => {
+      setTimeout(() => {
+        introModal.style.display = 'flex';
+
+        introTimer = setInterval(() => {
+          timeLeft--;
+          if (introSecondsSpan) introSecondsSpan.textContent = timeLeft;
+          if (timeLeft <= 0) {
+            closeIntro();
+          }
+        }, 1000);
+      }, 1000);
+    });
+
+    closeIntroBtn.onclick = closeIntro;
+    understandBtn.onclick = closeIntro;
+
+    // --- مدیریت پاپ‌آپ فرم ارسال پیام/عکس ---
     const chatModal = document.getElementById('chatModal');
     const openChatBtn = document.getElementById('openChatBtn');
     const closeChatBtn = document.getElementById('closeChatBtn');
@@ -492,20 +644,33 @@
     const submitChatBtn = document.getElementById('submitChatBtn');
     const supportAlert = document.getElementById('supportAlert');
 
-    openChatBtn.onclick = () => { chatModal.style.display = 'flex'; };
-    closeChatBtn.onclick = () => { chatModal.style.display = 'none'; };
-    window.onclick = (e) => { if (e.target === chatModal) chatModal.style.display = 'none'; };
+    openChatBtn.onclick = () => { 
+      closeIntro(); 
+      chatModal.style.display = 'flex'; 
+    };
 
+    closeChatBtn.onclick = () => { chatModal.style.display = 'none'; };
+
+    window.onclick = (e) => {
+      if (e.target === chatModal) chatModal.style.display = 'none';
+      if (e.target === introModal) closeIntro();
+    };
+
+    // ارسال به Cloudflare Worker و Bale API
     supportForm.onsubmit = async (e) => {
       e.preventDefault();
       submitChatBtn.disabled = true;
-      submitChatBtn.innerText = 'در حال ارسال پیام...';
+      submitChatBtn.innerText = 'در حال ارسال اطلاعات...';
       supportAlert.innerText = '';
+
+      const topic = document.getElementById('custTopic').value;
+      const rawMsg = document.getElementById('custMsg').value.trim();
+      const combinedMessage = `[موضوع: ${topic}]\n${rawMsg || '(بدون متن اضافی)'}`;
 
       const formData = new FormData();
       formData.append('name', document.getElementById('custName').value.trim());
       formData.append('phone', document.getElementById('custPhone').value.trim());
-      formData.append('message', document.getElementById('custMsg').value.trim());
+      formData.append('message', combinedMessage);
 
       const fileInput = document.getElementById('custPhoto');
       if (fileInput.files[0]) {
@@ -522,7 +687,7 @@
 
         if (result.ok) {
           supportAlert.style.color = '#15803d';
-          supportAlert.innerText = '✅ پیام شما با موفقیت ثبت شد و به پشتیبانی ارسال گردید.';
+          supportAlert.innerText = '✅ با تشکر! پیام شما با موفقیت ثبت و ارسال شد.';
           supportForm.reset();
           setTimeout(() => {
             chatModal.style.display = 'none';
@@ -533,10 +698,10 @@
         }
       } catch (err) {
         supportAlert.style.color = '#dc2626';
-        supportAlert.innerText = '❌ متأسفانه خطا در برقراری ارتباط رخ داد. مجدداً تلاش کنید.';
+        supportAlert.innerText = '❌ خطا در ارسال! اینترنت خود را بررسی و دوباره تلاش کنید.';
       } finally {
         submitChatBtn.disabled = false;
-        submitChatBtn.innerText = 'ارسال پیام';
+        submitChatBtn.innerText = 'ارسال به مدیریت';
       }
     };
   </script>
